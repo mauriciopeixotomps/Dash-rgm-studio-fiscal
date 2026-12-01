@@ -467,6 +467,7 @@
     <div class="stat-row" style="margin-top:28px">
       <div class="stat"><div class="label">Total de pessoas</div><div class="value">6</div></div>
       <div class="stat"><div class="label">Closers · SDRs · Líder</div><div class="value">4 · 1 · 1</div></div>
+      <div class="stat"><div class="label">Custo total da equipe</div><div class="value">R$ 40.500</div><div class="foot">soma dos salários, por mês</div></div>
     </div>
   </section>
 
@@ -896,15 +897,13 @@ function renderMediasStatic() {
   $('medias-body').innerHTML = rows.map(r => `<tr${r[2] ? ' class="hl-row"' : ''}><td>${r[0]}</td>${ks.map(k => `<td class="num">${r[1](k)}</td>`).join('')}</tr>`).join('');
 }
 
-const CUSTO_EQUIPE = 9000 + 5000 + 8500 + 12000 + 6000;
 function renderResumo(V) {
   $('periodo-note').innerHTML = `Equipe Maurício (Leonardo, Fred, Luciana, João Pedro e o Adalberto até 03/11) — <b>${V.label}</b>. Contratos de franquia na equipe: <b>${V.contratos}</b> (${V.bandeira_contratos} na bandeira Fiscal). Contratos Partner à parte. A barra "Ver período" muda os blocos de funil, origem e SDRs; a tabela acima fixa julho a novembro.`;
   $('res-stats').innerHTML = `
     <div class="stat"><div class="label">Contratos de franquia</div><div class="value">${V.contratos}</div><div class="foot accent">+ ${V.partner_n} Partner (parceria, sem valor)</div></div>
     <div class="stat"><div class="label">Valor de venda</div><div class="value">${brl(V.valor)}</div><div class="foot">maior: ${V.maior.txt} · ${brl(V.maior.valor)}</div></div>
     <div class="stat"><div class="label">Caixa (entrada)</div><div class="value">${brl(V.caixa)}</div><div class="foot ${V.pct >= 0.99 ? 'accent' : ''}">${pc(V.pct)} da venda</div></div>
-    <div class="stat"><div class="label">Ticket médio</div><div class="value">${brl(V.tkm)}</div><div class="foot">lead time médio ${dec(V.leadtime)} dias · só franquia</div></div>
-    <div class="stat"><div class="label">Custo da equipe</div><div class="value">${brl(CUSTO_EQUIPE)}</div><div class="foot">soma dos salários, por mês</div></div>`;
+    <div class="stat"><div class="label">Ticket médio</div><div class="value">${brl(V.tkm)}</div><div class="foot">lead time médio ${dec(V.leadtime)} dias · só franquia</div></div>`;
 }
 
 function renderKpiTable() {
