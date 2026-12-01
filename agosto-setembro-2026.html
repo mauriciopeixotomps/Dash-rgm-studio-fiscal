@@ -397,6 +397,16 @@
   #periodo .chart-card { overflow-x:auto; }
   #periodo .two-col { grid-template-columns:1fr; gap:18px; }
   @media (max-width:720px) { .two-col { grid-template-columns:1fr; } .j-card { grid-template-columns:1fr; } .melhorias { grid-template-columns:1fr; } }
+
+/* indicadores em blocos (mesmo formato da página de outubro + novembro) */
+.kpi-box { align-items:stretch; }
+.kpi-box .kpi-item { display:flex; flex-direction:column; align-items:stretch; min-width:0; }
+.kpi-box .kpi-item .kl { min-height:32px; display:flex; align-items:center; justify-content:center; line-height:1.3; }
+.kpi-box .kpi-item .kv { line-height:30px; height:30px; white-space:nowrap; }
+.kpi-box .kpi-item .kmeta { margin-top:10px; min-height:40px; display:flex; align-items:center; justify-content:center; line-height:1.3; }
+.kpi-row.secondary { gap:10px; row-gap:10px; }
+.kpi-row.secondary .kpi-item { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:12px 8px; display:flex; flex-direction:column; justify-content:space-between; min-width:0; }
+.kpi-row.secondary .kpi-item .kv { white-space:nowrap; }
 </style>
 </head><body>
 <div class="monthnav"><div class="monthnav-inner">
